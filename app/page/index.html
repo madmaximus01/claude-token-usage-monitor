@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Claude Token Usage Monitor</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="bar"></div>
+<aside>
+  <div id="brand"><img src="../icon.png" alt=""><div><b>Claude</b><span>Token Usage Monitor</span></div></div>
+  <nav id="nav"></nav>
+  <div id="foot">
+    <div class="seg" id="metric"><button data-m="tokens">Tokens</button><button data-m="dollars">Dollars</button></div>
+    <div id="status"></div>
+    <div id="prices"></div>
+  </div>
+</aside>
+<main>
+  <header><h1 id="title"></h1><div id="crumbs"></div><div id="tools"></div></header>
+  <div id="body"></div>
+</main>
+<div id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

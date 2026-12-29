@@ -1,0 +1,8 @@
+// invented Claude Code logs, for the pictures only
+const fs=require('fs'),path=require('path'),R=process.argv[2];let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,pick=(a)=>a[Math.floor(r()*a.length)];
+const P={'recipe-box':['Add a shopping list','Fix the photo upload','Import recipes from a file','Dark theme'],'weather-station':['Read the rain gauge','Daily chart','Alerts for frost'],'budget-sheet':['Monthly overview','Clean up categories','Export to a spreadsheet'],'garden-planner':['Draw the beds','Planting calendar'],'photo-sorter':['Find duplicates','Sort by place and year','Faster previews'],'chess-trainer':['Opening quiz','Rating curve']};
+const now=Date.now(),day=864e5;let n=0;
+for(const[p,ts]of Object.entries(P))for(let k=0;k<ts.length*3;k++){const t0=now-r()**1.3*58*day-6e5,id=`demo-${p}-${k}`,d=path.join(R,`C--Projects-${p}`);fs.mkdirSync(d,{recursive:true});const L=[JSON.stringify({type:'custom-title',customTitle:ts[k%ts.length]+(k>=ts.length?` (part ${1+Math.floor(k/ts.length)})`:'')})];let t=t0;const big=1+r()*3;
+ for(let i=0;i<20+r()*90;i++){t+=2e4+r()*9e4;if(t>now-3e4)break;L.push(JSON.stringify({type:'assistant',timestamp:new Date(t).toISOString(),cwd:'C:\\Projects\\'+p,uuid:'u'+(++n),message:{id:'m'+n,model:pick(['claude-opus-5-6','claude-opus-5-6','claude-sonnet-5-6','claude-haiku-5-5']),usage:{input_tokens:Math.round(r()*900),cache_creation_input_tokens:Math.round(r()*9000*big),cache_read_input_tokens:Math.round(3e4*big+r()*9e4*big),output_tokens:Math.round(r()*2600*big)}}}))}
+ fs.writeFileSync(path.join(d,id+'.jsonl'),L.join('\n')+'\n')}
+console.log(n,'messages');

@@ -1,0 +1,9 @@
+{
+  "name": "claude-token-usage-monitor",
+  "productName": "Claude Token Usage Monitor",
+  "version": "2.0.0",
+  "description": "What your Claude Code chats use: tokens and their dollar value by day, project, model, chat and 5-hour block.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT"
+}
